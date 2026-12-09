@@ -483,9 +483,20 @@ class WC_BlinkPay_Test_Order {
 	/** @var DateTimeImmutable|null */
 	private $date_created;
 
+	/** @var DateTimeImmutable|null */
+	private $date_paid;
+
 	public function __construct( $id ) {
 		$this->id           = $id;
 		$this->date_created = new DateTimeImmutable();
+	}
+
+	public function get_date_paid() {
+		return $this->date_paid;
+	}
+
+	public function set_date_paid( $date_paid ) {
+		$this->date_paid = $date_paid;
 	}
 
 	public function get_date_created() {

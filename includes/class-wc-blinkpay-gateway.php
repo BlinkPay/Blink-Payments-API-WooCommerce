@@ -1194,6 +1194,30 @@ class WC_BlinkPay_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Replaces WooCommerce's "Your order has been received" on the order
+	 * received page while a BlinkPay order is on hold awaiting the bank:
+	 * to the customer it reads as a successful payment. An order already
+	 * paid, or on hold for the merchant's review (amount mismatch, settled
+	 * after cancellation), keeps the default text, as its money has moved.
+	 *
+	 * @param string         $text  The order received text.
+	 * @param WC_Order|false $order The order, or false when none was found.
+	 * @return string
+	 */
+	public function order_received_text( $text, $order ) {
+		if ( ! $order
+			|| $this->id !== $order->get_payment_method()
+			|| ! $order->has_status( 'on-hold' )
+			|| $order->get_date_paid()
+			|| $order->get_meta( '_blinkpay_amount_mismatch_flagged' )
+			|| $order->get_meta( '_blinkpay_settled_after_cancellation' ) ) {
+			return $text;
+		}
+
+		return esc_html__( 'Thank you. Your payment is awaiting confirmation from your bank. Your order will update automatically once the bank confirms it.', 'blinkpay-nz-for-woocommerce' );
+	}
+
+	/**
 	 * WP-Cron callback: re-checks a not-yet-terminal payment. Runs under the
 	 * per-order lock so it cannot complete or fail an order a return request
 	 * is confirming at the same moment. A contended lock defers to the
