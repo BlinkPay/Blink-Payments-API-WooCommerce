@@ -1196,9 +1196,9 @@ class WC_BlinkPay_Gateway extends WC_Payment_Gateway {
 	/**
 	 * Replaces WooCommerce's "Your order has been received" on the order
 	 * received page while a BlinkPay order is on hold awaiting the bank:
-	 * to the customer it reads as a successful payment. An order on hold
-	 * for the merchant's review (amount mismatch, settled after
-	 * cancellation) keeps the default text, as its money has already moved.
+	 * to the customer it reads as a successful payment. An order already
+	 * paid, or on hold for the merchant's review (amount mismatch, settled
+	 * after cancellation), keeps the default text, as its money has moved.
 	 *
 	 * @param string         $text  The order received text.
 	 * @param WC_Order|false $order The order, or false when none was found.
@@ -1208,6 +1208,7 @@ class WC_BlinkPay_Gateway extends WC_Payment_Gateway {
 		if ( ! $order
 			|| $this->id !== $order->get_payment_method()
 			|| ! $order->has_status( 'on-hold' )
+			|| $order->get_date_paid()
 			|| $order->get_meta( '_blinkpay_amount_mismatch_flagged' )
 			|| $order->get_meta( '_blinkpay_settled_after_cancellation' ) ) {
 			return $text;

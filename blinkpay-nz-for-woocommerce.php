@@ -110,6 +110,8 @@ function wc_blinkpay_init() {
 		2
 	);
 
+	// WooCommerce's "Your order has been received" reads as a successful
+	// payment while the bank has yet to confirm it.
 	add_filter(
 		'woocommerce_thankyou_order_received_text',
 		function ( $text, $order ) {
