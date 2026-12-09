@@ -110,6 +110,16 @@ function wc_blinkpay_init() {
 		2
 	);
 
+	add_filter(
+		'woocommerce_thankyou_order_received_text',
+		function ( $text, $order ) {
+			$gateway = wc_blinkpay_gateway();
+			return $gateway ? $gateway->order_received_text( $text, $order ) : $text;
+		},
+		10,
+		2
+	);
+
 	// WooCommerce renders its "Refund manually" button unconditionally, and a
 	// manual refund records money as returned without BlinkPay involvement.
 	// Hiding the button is presentation; the record-integrity control is the
