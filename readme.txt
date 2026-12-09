@@ -103,7 +103,8 @@ Yes. The `wc_blinkpay_quick_payment_payload` filter modifies the quick payment r
 == Changelog ==
 
 = 1.2.2 =
-* Tested with WordPress 7.2 and WooCommerce 11.3. No functional changes.
+* Tested with WordPress 7.2 and WooCommerce 11.3.
+* Updated the bundled Blink Debit PHP SDK to 1.1.0. No functional changes.
 
 = 1.2.1 =
 * Updated the bundled Blink Debit PHP SDK to 1.0.8 and refreshed the build-pipeline dependencies. No functional changes.
@@ -159,7 +160,7 @@ Yes. The `wc_blinkpay_quick_payment_payload` filter modifies the quick payment r
 == Upgrade Notice ==
 
 = 1.2.2 =
-Compatibility update for WordPress 7.2 and WooCommerce 11.3; no changes to the plugin's behaviour.
+Compatibility update for WordPress 7.2 and WooCommerce 11.3, and the bundled SDK updated to 1.1.0; no changes to the plugin's behaviour.
 
 = 1.2.1 =
 Dependency updates only; no changes to the plugin's behaviour.
