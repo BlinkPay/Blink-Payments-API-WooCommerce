@@ -23,9 +23,10 @@ class UserAgentTest extends TestCase {
 	 * Retrieves a quick payment without a cached token and returns the
 	 * User-Agents of the token request and the API request it causes.
 	 *
+	 * @param bool $debug Whether the client writes debug entries.
 	 * @return string[]
 	 */
-	private function sent_user_agents() {
+	private function sent_user_agents( $debug = false ) {
 		$bodies = array(
 			array(
 				'access_token' => 'tok-1',
@@ -40,7 +41,7 @@ class UserAgentTest extends TestCase {
 			);
 		}
 
-		$client   = new WC_BlinkPay_Test_API_Client( 'client-id', 'client-secret', true, false );
+		$client   = new WC_BlinkPay_Test_API_Client( 'client-id', 'client-secret', true, $debug );
 		$response = $client->get_quick_payment( self::QUICK_PAYMENT_ID );
 		$this->assertSame( self::QUICK_PAYMENT_ID, $response['quick_payment_id'] );
 
@@ -77,7 +78,27 @@ class UserAgentTest extends TestCase {
 		return array(
 			'domain root'  => array( 'https://shop.example' ),
 			'subdirectory' => array( 'https://shop.example/store' ),
+			'punycode'     => array( 'https://xn--caf-dma.example' ),
 		);
+	}
+
+	/**
+	 * @dataProvider refused_home_urls
+	 */
+	public function test_a_refused_home_url_is_noted_in_the_debug_log_without_its_value( $home_url ) {
+		$GLOBALS['wc_blinkpay_home_url'] = $home_url;
+
+		$this->sent_user_agents( true );
+
+		$entries = preg_grep( '/^Site URL left out of the User-Agent/', $GLOBALS['wc_blinkpay_debug_log'] );
+		$this->assertCount( 1, $entries );
+		$this->assertStringNotContainsString( 'example', reset( $entries ) );
+	}
+
+	public function test_an_accepted_home_url_is_not_noted_in_the_debug_log() {
+		$this->sent_user_agents( true );
+
+		$this->assertSame( array(), preg_grep( '/User-Agent/', $GLOBALS['wc_blinkpay_debug_log'] ) );
 	}
 
 	/**
@@ -98,6 +119,7 @@ class UserAgentTest extends TestCase {
 			'credentials in the URL'   => array( 'https://user:password@shop.example' ),
 			'no scheme or host'        => array( '' ),
 			'header injection'         => array( "https://shop.example\r\nX-Injected: y" ),
+			'not a string'             => array( new stdClass() ),
 		);
 	}
 }
