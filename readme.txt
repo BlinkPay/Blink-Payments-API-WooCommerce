@@ -4,7 +4,7 @@ Tags: payment gateway, open banking, new zealand, pay by bank, pay by card
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -48,7 +48,7 @@ If surcharging is enabled for your BlinkPay merchant account, BlinkPay adds the 
 
 = External service =
 
-This plugin connects to the BlinkPay Debit API, a third-party service operated by BlinkPay Limited, to create payments, confirm their outcome and retrieve refund details. Depending on the **Sandbox mode** setting, requests are sent to `https://sandbox.debit.blinkpay.co.nz` or `https://debit.blinkpay.co.nz`. Order amounts, the order number and order ID, your configured bank statement particulars and a SHA-256-hashed customer identifier — the WooCommerce customer ID for registered customers, otherwise the billing email address — are sent to BlinkPay so payments can be attributed to a customer. Hashing keeps the raw value out of the request, but it is not anonymisation: a hash of a known email address can be matched back to that address. Customers complete payment on BlinkPay's hosted gateway. Use of the service is governed by BlinkPay's [terms of use](https://www.blinkpay.co.nz/terms) and [privacy policy](https://www.blinkpay.co.nz/privacy).
+This plugin connects to the BlinkPay Debit API, a third-party service operated by BlinkPay Limited, to create payments, confirm their outcome and retrieve refund details. Depending on the **Sandbox mode** setting, requests are sent to `https://sandbox.debit.blinkpay.co.nz` or `https://debit.blinkpay.co.nz`. Order amounts, the order number and order ID, your configured bank statement particulars and a SHA-256-hashed customer identifier — the WooCommerce customer ID for registered customers, otherwise the billing email address — are sent to BlinkPay so payments can be attributed to a customer. Hashing keeps the raw value out of the request, but it is not anonymisation: a hash of a known email address can be matched back to that address. Every request also identifies the plugin version and your site's home URL, so BlinkPay support can find your store's requests when you need help. Customers complete payment on BlinkPay's hosted gateway. Use of the service is governed by BlinkPay's [terms of use](https://www.blinkpay.co.nz/terms) and [privacy policy](https://www.blinkpay.co.nz/privacy).
 
 = Security =
 
@@ -101,6 +101,9 @@ Enable **Debug logging** in the gateway settings, then read **WooCommerce → St
 Yes. The `wc_blinkpay_quick_payment_payload` filter modifies the quick payment request body and `wc_blinkpay_icon` filters the checkout icon URL. Source code and issues are on [GitHub](https://github.com/BlinkPay/Blink-Payments-API-WooCommerce).
 
 == Changelog ==
+
+= 1.2.3 =
+* Requests to BlinkPay now identify the plugin version and your site's home URL, so BlinkPay support can find your store's requests when you need help.
 
 = 1.2.2 =
 * Tested with WordPress 7.2 and WooCommerce 11.3.
@@ -158,6 +161,9 @@ Yes. The `wc_blinkpay_quick_payment_payload` filter modifies the quick payment r
 * Initial release: Blink PayNow quick payments, account-number refunds, classic and block checkout support, HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.2.3 =
+Requests to BlinkPay now identify the plugin version and your site's home URL to help support; no changes to checkout or refunds.
 
 = 1.2.2 =
 Compatibility update for WordPress 7.2 and WooCommerce 11.3, and the bundled SDK updated to 1.1.0; no changes to the plugin's behaviour.

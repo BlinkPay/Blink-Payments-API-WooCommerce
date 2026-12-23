@@ -63,7 +63,7 @@ Before completing, the paid amount is verified against the order total — the q
 
 The SDK requests an OAuth2 `client_credentials` token and the plugin caches it in a transient scoped to the environment and client ID, reused until five minutes before its one-hour expiry, at which point the next request fetches a fresh one. A `401` (for example after a credential rotation) busts the cache and retries once. The granted scopes are kept in an option rather than a transient, so they outlive the token they arrived with.
 
-The SDK also retries a rate-limited (`429`) request, honouring a short `Retry-After`, and retries a `5xx` or network failure only where the request can be safely replayed — any `GET`, or a `POST` carrying an idempotency key. Every request carries a `request-id` and `x-correlation-id`, so BlinkPay support can trace a payment end to end.
+The SDK also retries a rate-limited (`429`) request, honouring a short `Retry-After`, and retries a `5xx` or network failure only where the request can be safely replayed — any `GET`, or a `POST` carrying an idempotency key. Every request carries a `request-id` and `x-correlation-id`, so BlinkPay support can trace a payment end to end. The `User-Agent` of every request, including the token request, also names the plugin version and the site's home URL, so support can find a store's traffic; a home URL the SDK does not accept, such as one whose domain name is stored in Unicode rather than Punycode (`xn--`) form, is left out, with a note in the debug log when that is enabled.
 
 ### Refunds
 
