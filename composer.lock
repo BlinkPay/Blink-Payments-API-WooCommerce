@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a44e9461e88317b0b2ca9c2edf703a26",
+    "content-hash": "26af2c0bc044639ad7dcbbb6e1ef9d28",
     "packages": [
         {
             "name": "blinkpay-nz/blink-debit-api-client-php",
@@ -93,7 +93,8 @@
                 "issues": "https://github.com/BlinkPay/Blink-Payments-API-Client-PHP/issues",
                 "source": "https://github.com/BlinkPay/Blink-Payments-API-Client-PHP"
             },
-            "time": "2026-11-13T10:04:18+00:00"
+            "time": "2026-11-13T10:04:18+00:00",
+            "published-time": "2026-11-13T10:11:06+00:00"
         }
     ],
     "packages-dev": [
@@ -1891,5 +1892,5 @@
     "platform-overrides": {
         "php": "7.4.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

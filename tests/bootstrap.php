@@ -20,6 +20,7 @@ $GLOBALS['wc_blinkpay_transients']       = array();
 $GLOBALS['wc_blinkpay_http_responses']   = array();
 $GLOBALS['wc_blinkpay_http_requests']    = array();
 $GLOBALS['wc_blinkpay_user_can']         = true;
+$GLOBALS['wc_blinkpay_home_url']         = 'https://shop.example';
 
 /**
  * Resets the recorded state between tests.
@@ -33,6 +34,7 @@ function wc_blinkpay_tests_reset() {
 	$GLOBALS['wc_blinkpay_http_responses']   = array();
 	$GLOBALS['wc_blinkpay_http_requests']    = array();
 	$GLOBALS['wc_blinkpay_user_can']         = true;
+	$GLOBALS['wc_blinkpay_home_url']         = 'https://shop.example';
 }
 
 // --- WordPress function stubs -----------------------------------------------
@@ -67,6 +69,10 @@ function esc_html__( $text, $domain = 'default' ) {
 
 function esc_url( $url ) {
 	return $url;
+}
+
+function home_url( $path = '' ) {
+	return $GLOBALS['wc_blinkpay_home_url'] . $path;
 }
 
 function admin_url( $path = '' ) {

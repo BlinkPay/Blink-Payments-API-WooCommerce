@@ -24,6 +24,9 @@ use BlinkPay\BlinkDebit\BlinkDebitClient;
  */
 class WC_BlinkPay_API_Client {
 
+	/** The name this plugin identifies itself by in the User-Agent. */
+	const APP_NAME = 'blinkpay-nz-for-woocommerce';
+
 	/** @var BlinkDebitClient */
 	private $client;
 
@@ -50,6 +53,23 @@ class WC_BlinkPay_API_Client {
 				$this->pause( $milliseconds );
 			}
 		);
+		$this->identify_integration();
+	}
+
+	/**
+	 * Names the plugin, its version and this site in the User-Agent of every
+	 * request, so BlinkPay support can find a merchant's traffic in its logs.
+	 *
+	 * The SDK refuses a URL it cannot safely place in the header, such as one
+	 * with an internationalised domain name. The site is then left out: a
+	 * label for support must never stop a payment.
+	 */
+	private function identify_integration() {
+		try {
+			$this->client->setAppInfo( self::APP_NAME, WC_BLINKPAY_VERSION, (string) home_url( '/' ) );
+		} catch ( BlinkDebitApiException $exception ) {
+			$this->client->setAppInfo( self::APP_NAME, WC_BLINKPAY_VERSION );
+		}
 	}
 
 	/**
